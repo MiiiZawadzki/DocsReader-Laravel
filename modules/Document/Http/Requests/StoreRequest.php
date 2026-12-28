@@ -33,7 +33,7 @@ class StoreRequest extends FormRequest
             'delay' => 'required|int',
             'date_from' => 'required|date',
             'date_to' => 'date|nullable',
-            'file' => 'required|file|extensions:pdf',
+            'file' => 'required|file|extensions:pdf|mimetypes:application/pdf|max:20480',
         ];
     }
 }
