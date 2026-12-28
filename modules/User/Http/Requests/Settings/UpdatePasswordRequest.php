@@ -15,7 +15,7 @@ class UpdatePasswordRequest extends SettingsRequest
     public function rules(): array
     {
         return [
-            'password' => 'required|min:6',
+            'password' => 'required|string|min:8',
             'password_verification' => [
                 'required',
                 'string',
