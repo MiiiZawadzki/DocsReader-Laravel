@@ -36,7 +36,7 @@ class UpdateRequest extends FormRequest
             'delay' => 'required|int',
             'date_from' => 'required|date',
             'date_to' => 'date|nullable',
-            'file' => 'nullable|file|extensions:pdf',
+            'file' => 'nullable|file|extensions:pdf|mimetypes:application/pdf|max:20480',
         ];
     }
 }

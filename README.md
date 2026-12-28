@@ -6,7 +6,7 @@ This project is a backend API for the **DocsReader** app, built with the Laravel
 
 ## Authentication
 
-The API uses Laravel Sanctum to handle cookie-based authentication, providing secure session management for client applications.
+The API uses JSON Web Tokens (JWT), issued with [`tymon/jwt-auth`](https://github.com/tymondesigns/jwt-auth). The token is stored in an `HttpOnly` cookie, so it is never exposed to JavaScript in the client application.
 
 ## Modules
 
@@ -29,12 +29,17 @@ composer install
 php artisan key:generate
 ```
 
-4. Run database migrations:
+4. Generate the JWT secret:
+```bash
+php artisan jwt:secret
+```
+
+5. Run database migrations:
 ```bash
 php artisan migrate
 ```
 
-5. Start the development server:
+6. Start the development server:
 ```bash
 php artisan serve
 ```

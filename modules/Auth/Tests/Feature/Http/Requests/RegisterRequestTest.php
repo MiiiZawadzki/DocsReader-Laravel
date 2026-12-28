@@ -117,6 +117,20 @@ class RegisterRequestTest extends FeatureTestCase
         $this->assertFalse($validator->passes());
     }
 
+    public function test_password_must_have_at_least_eight_characters(): void
+    {
+        foreach (['Short1!' => false, 'Longer1!' => true] as $password => $expected) {
+            $validator = Validator::make([
+                'name' => 'John Doe',
+                'email' => 'john.doe@example.com',
+                'password' => $password,
+                'password_confirmation' => $password,
+            ], (new RegisterRequest())->rules());
+
+            $this->assertSame($expected, $validator->passes());
+        }
+    }
+
     public function test_request_should_not_pass_authorization_when_empty_data(): void
     {
         $requestData = [
